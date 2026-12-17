@@ -13,7 +13,7 @@ description: >-
   prospects", or describes their buyer and asks for names.
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: RouterGrowth
   homepage: https://www.routergrowth.com/skills/icp-lead-list
 ---
@@ -91,7 +91,7 @@ Show the first pass before scaling: rows by score, emails found and valid, the t
 - Never invent a company, a person, a title or a reason. Every row comes from a result and carries the run id that produced it.
 - Search with structured filters (titles, locations, domains), not with a person's name in a web search.
 - Collect only the fields the list needs. Emails and profiles come from RouterGrowth's third-party data providers; if anyone asks where a value came from, point to https://www.routergrowth.com/privacy and https://www.routergrowth.com/privacy/opt-out.
-- This skill sends nothing. To write to the list, hand the verified rows to `email-list-pipeline` (email after approval) or `linkedin-drafts` (drafts the user sends).
+- This skill sends nothing. To write to the list, hand the verified rows to `email-list-pipeline` (email after approval).
 - If a tool fails in a way its error does not explain, offer to report it and call `submit_feedback` only if the user says yes.
 
 ## Output

@@ -13,7 +13,7 @@ description: >-
   one channel goes quiet.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   author: RouterGrowth
   homepage: https://www.routergrowth.com/skills/intent-messaging
 ---
@@ -100,8 +100,8 @@ Enrich in the order the plan needs it, and only for people still in it, so nobod
 
 Every run starts by finding out what happened since the last one, before any new draft.
 
-- If the user already connected LinkedIn, Gmail or a RouterGrowth inbox to the workspace (check the free `linkedin_accounts`, `gmail_accounts`, `email_inboxes`; never connect one), one free `list_workspace_events` call with `after` set to the previous answer's cursor (or `since` the last run's time) returns new replies, acceptances and bounces. When there is no cursor yet or the call fails, read the inboxes in use: `linkedin_messages` with `unread: true` and `after`, `gmail_messages` with `after`, `email_messages` for a RouterGrowth inbox. These read; they never send.
-- Otherwise ask the user: who accepted, who replied, what they sent.
+- Email: if the user already connected Gmail or a RouterGrowth inbox to the workspace (check the free `gmail_accounts`, `email_inboxes`; never connect one), one free `list_workspace_events` call with `after` set to the previous answer's cursor (or `since` the last run's time) returns new replies and bounces. When there is no cursor yet or the call fails, read the inboxes in use: `gmail_messages` with `after`, `email_messages` for a RouterGrowth inbox. These read; they never send. With no inbox connected, ask the user what came in.
+- LinkedIn: the connector does not read it. Ask the user who accepted, who replied and what they sent.
 
 An inbox that cannot be read means unknown, not silence: hold that person's next draft and say why.
 
@@ -122,7 +122,7 @@ Show every follow-up (person, channel, the address it goes to, subject, text) an
 
 Only for people who are already in a conversation with the user: they replied on LinkedIn or by email, and moving to a call or WhatsApp makes sense (best of all, they asked for it). Never for someone who has not answered.
 
-When it applies, `contact_phone` with their work `email` or `profile_url` (charged only when a number is found, and usually the most expensive lookup here: price it first). If the user already has WhatsApp connected, `whatsapp_profile` with the `phone` checks the number is on WhatsApp (not charged when it is not). Draft a two-line message (who the user is, picking up from the conversation, one question) and the user sends it from their phone. If the person already gave the user their number, skip the lookup.
+When it applies, `contact_phone` with their work `email` or `profile_url` (charged only when a number is found, and usually the most expensive lookup here: price it first). Draft a two-line message (who the user is, picking up from the conversation, one question) and the user sends it from their phone. If the person already gave the user their number, skip the lookup.
 
 ## Rules
 

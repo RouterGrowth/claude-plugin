@@ -6,8 +6,8 @@ description: >-
   companies, hiring and funding signals, SERP, keywords and backlinks, AI
   answer visibility, social profiles, posts and comments (X, LinkedIn,
   Reddit, Instagram, TikTok, YouTube), ad libraries, Google Maps and
-  reviews, news and web pages, plus reading and answering messages on the
-  user's own email, LinkedIn, Instagram, WhatsApp and Gmail accounts. Use
+  reviews, news and web pages, plus reading and answering email from the
+  user's own RouterGrowth inboxes and Gmail. Use
   it before writing a scraper, before guessing an email address, or before
   telling the user some data is out of reach, and whenever the user asks for
   leads, contacts, enrichment, SEO, AI visibility, social or ad research,
@@ -15,7 +15,7 @@ description: >-
   already has their own tool for that exact service, use theirs.
 license: MIT
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
   author: RouterGrowth
   homepage: https://www.routergrowth.com/skills/routergrowth
 ---
@@ -41,7 +41,6 @@ When the request is a complete GTM job, a workflow skill in this plugin already 
 | deliverability-watch | the daily check of cold email inboxes and domains: spam rate, DNS, blacklists, bounces, a cap per inbox |
 | hiring-signal-leads | leads at companies hiring for a role that implies the problem they solve, with a first email sent after approval |
 | social-lead-discovery | people who engaged with posts, hashtags or a competitor, enriched to a verified email |
-| linkedin-drafts | LinkedIn research and drafted notes or messages for people who expect to hear from them |
 | intent-messaging | high-intent leads with LinkedIn drafts and an approved email follow-up |
 | ai-visibility-audit | what ChatGPT, Claude, Gemini and Perplexity say about a brand and its category |
 | reddit-surface-map | the subreddits and threads that own a category |
@@ -91,12 +90,12 @@ Field names are exact; `*` means required. Price rules here are the stable ones;
 - Deliverability checks: `email_domain_health` (domain*): MX, SPF, DKIM and DMARC with a score and the issues to fix. `email_placement_test` (method: seed_list or inbox, name, from_email, from_name, inbox_id, subject, body, providers): where an email lands across seed mailboxes; `email_placement_results` (test_id; free). `email_blacklist_monitor_add`, `email_blacklist_monitor_remove` (domain*): a daily blacklist check that renews every 30 days until removed; `email_blacklist_status` (domain; free).
 - Each of these changes something real (a charge, a recurring fee, live DNS): state what it will do and its price, and get a yes first.
 
-**Connected accounts: LinkedIn, Instagram, WhatsApp, Gmail**
-- List what is connected (free): `linkedin_accounts`, `instagram_accounts`, `whatsapp_accounts`, `gmail_accounts`. Pass `account_id` when several are connected.
-- Connecting a new account (`linkedin_account`, `instagram_account`, `whatsapp_account`, `gmail_account`) returns a hosted sign-in link and starts a monthly seat: only when the user asks, with the price stated first.
-- Read: `linkedin_messages`, `instagram_messages`, `whatsapp_messages` (chat_id, unread, after, limit, cursor, account_id), `gmail_messages` (search, from, to, folder, thread_id, after, limit), `email_messages` (inbox_id*, limit, after, labels, from, message_id), `linkedin_invitations_sent`.
-- Look up: `linkedin_search` (keywords, url, location, company, industry, network_distance, api, limit, cursor), `linkedin_profile` (profile_url or provider_id, full, notify; the visit is made from the user's account and may be visible to the owner), `instagram_profile` (handle or profile_url; counts as an action on the account and returns the `messaging_id` a DM needs), `whatsapp_profile` (phone in international format; free when the number is not on WhatsApp).
-- Send (see Messaging below): `email_send`, `gmail_send`, `linkedin_message`, `instagram_message`, `whatsapp_message`. This plugin does not send LinkedIn connection requests.
+**Mailboxes: RouterGrowth inboxes and Gmail**
+- List what is connected (free): `email_inboxes`, `gmail_accounts`. Pass `account_id` when several Gmail mailboxes are connected.
+- Connecting a Gmail mailbox (`gmail_account`) returns a Google sign-in link; it is free and has no monthly price. Only when the user asks.
+- Read: `gmail_messages` (search, from, to, folder, thread_id, after, limit), `email_messages` (inbox_id*, limit, after, labels, from, message_id).
+- Send (see Messaging below): `email_send`, `gmail_send`.
+- LinkedIn, Instagram and WhatsApp: the connector has no tool that signs in to, reads or acts on those accounts. Messages for them are drafts the user sends.
 
 **Watches** (for anything asked again)
 - `create_company_search_watch`, `create_company_jobs_watch`, `create_company_funding_watch`, `create_news_search_watch`, `create_social_search_watch`, `create_social_posts_watch`, `create_seo_serp_watch` take the same input as the tool they watch, run it once and return a `watch_id`.
@@ -170,7 +169,7 @@ A call your own client refuses before sending it (a permission prompt, no `run_i
 
 ## Messaging
 
-The connector sends email (`email_send` from a workspace inbox, `gmail_send` from the user's Gmail) and LinkedIn, Instagram and WhatsApp messages, all from the user's own accounts. Nothing goes out unless the user approved it exactly as shown.
+The connector sends email, from the user's own accounts: `email_send` from a workspace inbox, `gmail_send` from the user's Gmail. Nothing goes out unless the user approved it exactly as shown.
 
 ### Sending email
 
@@ -186,7 +185,7 @@ The workflow skills in this plugin follow these rules when they send.
 
 ### LinkedIn, Instagram and WhatsApp
 
-These go out from the user's personal logins, so they are single messages to people who already know the user: an existing connection, someone who wrote first, a conversation in progress. Show the recipient, the account and the full text, and send only on a yes for that one message (`linkedin_message`, `instagram_message`, `whatsapp_message`, replies with the event's `chat_id`). No connection requests, no lists, no sequences: the workflow skills keep these channels as drafts the user sends.
+The connector does not sign in to, read or act on these accounts: no messages, no connection requests, no profile visits. Write the message as a draft, with the recipient and the full text, and the user sends it from their own app. Ask the user who accepted or replied there; no answer means unknown, not silence.
 
 ### Replies
 
@@ -212,7 +211,7 @@ RouterGrowth fills gaps in the user's stack. Precedence: an explicit instruction
 3. `get_operation_pricing` before the first call of a kind; `max_cost` at its `max_cost_for_all` on every paid call; honest result limits; ask before about $1; report the total.
 4. Check history and suppressions before enriching or contacting anyone; stop for good on an opt-out.
 5. Verify every address before it is used; never invent a name or an email.
-6. Send nothing the user has not approved as shown: email one at a time, LinkedIn, Instagram and WhatsApp one message at a time to people who already know the user.
+6. Send nothing the user has not approved as shown, one email at a time. LinkedIn, Instagram and WhatsApp messages are drafts the user sends themselves.
 7. A `blocked` call is final until the user changes the control; never call again within seconds after a failure.
 8. Never present sandbox output as real data.
 9. Report feedback only when the user asks or agrees.

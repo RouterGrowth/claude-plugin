@@ -13,7 +13,7 @@ description: >-
   contacts, or wants a Clay-style enrichment run without a subscription.
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: RouterGrowth
   homepage: https://www.routergrowth.com/skills/list-enrichment
 ---
@@ -89,7 +89,7 @@ Before handing the list over, show: rows in, duplicates removed, already known (
 - Never guess an email pattern (`first.last@`) and present it as found. A guessed address is not in the output unless the user asks for it, and then it carries the label `guessed, unverified`.
 - Collect only the fields the job needs. Every enriched row carries the run ids that produced it.
 - Emails, phones and profiles come from RouterGrowth's third-party data providers. If anyone asks where a value came from, point to https://www.routergrowth.com/privacy and https://www.routergrowth.com/privacy/opt-out.
-- This skill sends nothing. To write to the list, hand the verified rows to `email-list-pipeline` (email after approval) or `linkedin-drafts` (drafts).
+- This skill sends nothing. To write to the list, hand the verified rows to `email-list-pipeline` (email after approval).
 - If a tool fails in a way its error does not explain, offer to report it and call `submit_feedback` only if the user says yes.
 
 ## What a real run looked like

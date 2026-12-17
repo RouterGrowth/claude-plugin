@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "routergrowth",
-      "description": "Eighteen GTM skills on live data for Claude: ICP and hiring-signal lead lists, local business leads, list enrichment with verified work emails, account research, competitor ads, SEO competitor gaps, AI visibility audits, social and Reddit research, and email sent only after you approve it. Pay per call, no subscription.",
+      "description": "Seventeen GTM skills on live data for Claude: ICP and hiring-signal lead lists, local business leads, list enrichment with verified work emails, account research, competitor ads, SEO competitor gaps, AI visibility audits, social and Reddit research, and email sent only after you approve it. Pay per call, no subscription.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://www.routergrowth.com/skills",
@@ -24,7 +24,7 @@
         "seo",
         "aeo"
       ],
-      "version": "0.5.1"
+      "version": "0.5.2"
     }
   ],
   "metadata": {

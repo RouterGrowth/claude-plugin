@@ -1,10 +1,10 @@
 # RouterGrowth for Claude
 
-Go-to-market work on live data, inside a Claude conversation: lead lists, verified work emails, account research, competitor ads, SEO gaps, AI answer visibility, social and Reddit research, and outreach that is sent only after you approve the exact message.
+Go-to-market work on live data, inside a Claude conversation: lead lists, verified work emails, account research, competitor ads, SEO gaps, AI answer visibility, social and Reddit research, and email that is sent only after you approve the exact message.
 
 The plugin installs two things:
 
-- **Eighteen skills**, one per GTM job. Each holds the steps, the order, the checks and the points where you approve.
+- **Seventeen skills**, one per GTM job. Each holds the steps, the order, the checks and the points where you approve.
 - **The RouterGrowth connector** (`https://api.routergrowth.com/mcp/claude`, OAuth): one tool per operation, such as `people_search`, `contact_find`, `seo_serp` or `email_send`. The skills call these tools and no others.
 
 ## Install
@@ -94,8 +94,7 @@ Write a first email to these 30 people and send each one after I approve it.
 | --- | --- |
 | Write a first email to these 30 people and send each one after I approve it | [`email-list-pipeline`](skills/email-list-pipeline/SKILL.md) |
 | Reach the people who just posted about switching CRMs, on LinkedIn then email | [`intent-messaging`](skills/intent-messaging/SKILL.md) |
-| Draft LinkedIn messages for the people who accepted my invite this week | [`linkedin-drafts`](skills/linkedin-drafts/SKILL.md) |
-| Run today's SDR loop: replies, bounces, new acceptances and the next messages | [`sdr-daily`](skills/sdr-daily/SKILL.md) |
+| Run today's SDR loop: replies, bounces and the next messages | [`sdr-daily`](skills/sdr-daily/SKILL.md) |
 | Check my cold email inboxes before today's sends: which ones should rest? | [`deliverability-watch`](skills/deliverability-watch/SKILL.md) |
 | Find Reddit and X questions I can answer today, and draft the replies | [`community-help-drafts`](skills/community-help-drafts/SKILL.md) |
 
@@ -108,13 +107,15 @@ RouterGrowth is prepaid and pay per call. A paid tool debits the balance of the 
 - Every paid call carries `max_cost`, a cap in US dollars. No attempt is charged above it.
 - `get_operation_pricing` is free and gives the price of an operation before it runs. `get_workspace_balance` is free too.
 - Lookups (an email, a phone number, a company or a person) are charged only when the result is found.
-- A few tools start something that renews every 30 days from the balance until you stop it: a sending domain, an inbox, a warm-up, a blacklist monitor, and a connected LinkedIn, Instagram or WhatsApp account. Each tool's description says so, and the skills ask before they start one.
+- A few tools start something that renews every 30 days from the balance until you stop it: a sending domain, an inbox, a warm-up and a blacklist monitor. Each tool's description says so, and the skills ask before they start one.
 - The skills quote a whole job before it starts and ask you first when it is likely to pass about one dollar.
 - No tool adds funds or starts a plan. You do that yourself in the RouterGrowth dashboard.
 
 ## What it can do on your accounts
 
-Most tools only read public or licensed data. Some act on accounts you connected yourself (a RouterGrowth inbox, Gmail, LinkedIn, Instagram, WhatsApp) or on a domain you own: they send a message, change DNS, start a warm-up or delete rows of a workspace table. The connector marks each of these as destructive. The skills draft first, send email only after you approve the exact messages, and keep LinkedIn, Instagram and WhatsApp messages as drafts for you to send.
+Most tools only read public or licensed data. Some act on a mailbox you connected yourself (a RouterGrowth inbox or Gmail) or on a domain you own: they send an email, change DNS, start a warm-up or delete rows of a workspace table. The connector marks each of these as destructive. The skills draft first and send email only after you approve the exact messages.
+
+Nothing in this plugin signs in to, reads or acts on a LinkedIn, Instagram or WhatsApp account. Messages for those are drafts you send yourself.
 
 ## Data
 

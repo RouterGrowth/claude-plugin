@@ -13,7 +13,7 @@ description: >-
   domain or a LinkedIn URL before a meeting.
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: RouterGrowth
   homepage: https://www.routergrowth.com/skills/account-research
 ---
@@ -71,7 +71,7 @@ Keep name, title, LinkedIn URL. If a row's domain is a subdomain (`app.acme.com`
 - `max_cost` on every paid call; lookups at their `waterfall.max_cost_for_all`.
 - Every fact has a source and a date. When two sources disagree (a funding database lists a round, the company's own posts say it never raised), show both with their sources; do not pick one silently. "Not found" is an answer; never fill a gap with a guess about revenue, headcount or a person's priorities.
 - Research is about the company and the person's professional role only. Nothing personal (family, home, health, politics), even when public.
-- This skill sends nothing. To write to the people found, hand them to `email-list-pipeline` or `linkedin-drafts`.
+- This skill sends nothing. To write to the people found, hand them to `email-list-pipeline`.
 - People data comes from RouterGrowth's third-party data providers; if anyone asks, point to https://www.routergrowth.com/privacy and https://www.routergrowth.com/privacy/opt-out.
 - If a tool fails in a way its error does not explain, offer to report it and call `submit_feedback` only if the user says yes.
 
