@@ -127,6 +127,40 @@ Nothing in this plugin signs in to, reads or acts on a LinkedIn, Instagram or Wh
 
 Privacy policy: https://www.routergrowth.com/privacy. Terms: https://www.routergrowth.com/terms.
 
+## People in lookup results: sources, legal basis and opt-out
+
+Six tools return business contact details about named people who never signed up to RouterGrowth: `people_search`, `person_enrich`, `contact_find`, `contact_phone`, `contact_verify` and `social_profile`. What they return is professional: name, job title, employer, work email address, work phone number, professional profile URL, role history and public social profile information. No sensitive categories of personal data are looked up.
+
+### Where the data comes from
+
+| Data | Source |
+| --- | --- |
+| Work email addresses | LeadMagic, Apollo, Icypeas and Findymail |
+| Email deliverability checks | LeadMagic, Icypeas and Findymail, which test an address you supply against its mail server |
+| Work phone numbers | LeadMagic, Apollo and Findymail |
+| Professional profiles and people lists | Icypeas's business contact database, Apollo, and public LinkedIn profile pages and search results collected through Apify |
+| Public social profiles | The public profile page on each platform, collected through Apify and ScrapeCreators |
+| Local businesses (`local_places`) | Public Google Maps listings: business name, category, address, phone and website |
+
+Every run receipt names the provider that supplied the result. RouterGrowth keeps no shared database of people and does not sell personal data: a result is stored only in the run history and tables of the workspace that asked for it. The providers hold their own copies under their own policies.
+
+### Legal basis
+
+Where EU/EEA or UK data-protection law applies, RouterGrowth and its customers rely on legitimate interests (Article 6(1)(f) GDPR): business-to-business research about, and contact with, people in their professional role. The data is limited to professional details, and anyone can object and opt out at any time. Where US state privacy laws apply, RouterGrowth does not sell or share personal information for cross-context behavioral advertising.
+
+You need your own lawful basis before you contact anyone, and the [acceptable use policy](https://www.routergrowth.com/acceptable-use) prohibits unsolicited bulk messaging that breaks anti-spam law.
+
+### How a listed person opts out
+
+Anyone can ask RouterGrowth to stop, with the form at https://www.routergrowth.com/privacy/opt-out or by email to hello@routergrowth.com. The person enters their email address, plus any LinkedIn or social profile URLs and phone numbers to cover, and confirms from a link sent to that address. From then on, in every customer workspace:
+
+- Lookups about them return no result, with a note that says the person opted out. Nothing is charged.
+- Messages to them sent through RouterGrowth are blocked.
+- The lookup results and list rows that workspaces hold about them are deleted.
+- The request is forwarded to the providers that supplied the data, within 30 days.
+
+No workspace can lift an opt-out. A request sent by email is answered within 30 days, and the same address takes requests for a copy of what RouterGrowth holds about a person.
+
 ## Troubleshooting
 
 - **The RouterGrowth tools are missing.** Run `/mcp`, choose `routergrowth` and sign in again.
